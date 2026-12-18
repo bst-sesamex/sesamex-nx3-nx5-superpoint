@@ -1,0 +1,47 @@
+# BSTNNX 8.3.1 C1200 quantization & compilation config for SuperPoint (superpoint_v6_from_tf)
+# Calibration images should be 640x480 resized HPatches calibration scenes (cv2.INTER_AREA).
+data_reader_method: image_folder_data_reader
+device_engine: C1200
+input_data_set_path: ./calibration_images/hpatches_640x480
+model_name: superpoint
+model_path: ./assets/superpoint/superpoint.onnx
+net_batch_size: 1
+non_image_input: false
+priority_range: 100-700,1500
+resume: true
+license_free: true
+
+image_process_config:
+    source_image_format: BGR
+    target_image_format: RGB
+    mean: [0.0, 0.0, 0.0]
+    scale: [0.00390625, 0.00390625, 0.00390625]
+
+enable_static_dag: True
+user_auto_test: false
+enable_cmd_check: false
+
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  accuracy_level: 2
+  quantization_method: weight_perchannel_kl
+  size_limit: 100
+  merge_output_convs: False
+  last_conv_activation_perchannel: true
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1500
+  stage_name: userland_stage
