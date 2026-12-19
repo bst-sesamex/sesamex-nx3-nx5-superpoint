@@ -31,7 +31,7 @@ Enter `runtime/cpp`:
 Or invoke the binary directly:
 
 ```bash
-# Aura C1200 — Two-image keypoint detection + mutual-NN matching visualization
+# NX-5000-D016-M — Two-image keypoint detection + mutual-NN matching visualization
 ../prebuild/superpoint-c1200 \
   -i ../../test_data/image0.png \
   -i2 ../../test_data/image1.png \
@@ -39,7 +39,7 @@ Or invoke the binary directly:
   -o ./output/superpoint_matches_c1200.jpg \
   -w 10 -n 100
 
-# Kalos A1000 — Two-image keypoint detection + mutual-NN matching visualization
+# NX-3000-D008-M — Two-image keypoint detection + mutual-NN matching visualization
 ../prebuild/superpoint-a1000 \
   -i ../../test_data/image0.png \
   -i2 ../../test_data/image1.png \

@@ -2,7 +2,9 @@
 
 # SuperPoint 模型指南
 
-本目录提供 SuperPoint 在黑芝麻 Aura（C1200）与 Kalos（A1000）平台上的完整部署说明，包含模型转换、量化模型包、Python/C++ 运行时推理及 HPatches 精度与性能评测参考。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
+
+本目录提供 SuperPoint 的完整部署说明，包含模型转换、量化模型包、Python/C++ 运行时推理及 HPatches 精度与性能评测参考。
 
 ## 概述
 - 任务类型：关键点检测与局部特征描述（Keypoint Detection & Local Feature Description）
@@ -13,7 +15,7 @@
 
 每个模型包使用随机输入，batch 为 1。首次预热后，在板端用单调时钟仅测量 `bsnn_run` 和 `bsnn_wait`，不计输入复制、显式内存同步及 CPU 前后处理。每轮执行 N 次并计算平均时延，取 3 轮平均时延的中位数。折算 FPS 为 1000 除以时延（毫秒）。
 
-| 模型 | 包数 | NX-3 A1000（ms / 折算 FPS） | NX-5 C1200（ms / 折算 FPS） |
+| 模型 | 包数 | NX-3000-D008-M (ms / FPS) | NX-5000-D016-M (ms / FPS) |
 |---|---:|---:|---:|
 | `superpoint` | 1 | 4.329 / 230.99 ([1](benchmarks/a1000/superpoint-a1000/performance.md)) | 3.338 / 299.60 ([1](benchmarks/c1200/superpoint-c1200/performance.md)) |
 
@@ -31,8 +33,8 @@
 .
 ├── conversion/                   # 模型转换配置、ONNX/权重归档与说明
 ├── evaluator/                    # 精度（HPatches）与性能评测说明
-├── model/                        # C1200 与 A1000 量化模型包及文件清单
-├── runtime/python/               # PyBSNN Python 推理示例（自动识别 C1200 / A1000）
+├── model/                        # NX-5000-D016-M 与 NX-3000-D008-M 量化模型包及文件清单
+├── runtime/python/               # PyBSNN Python 推理示例（自动识别 NX-5000-D016-M / NX-3000-D008-M）
 ├── runtime/cpp/                  # C++ 推理源码、CMake、build.sh 与 run_demo.sh
 ├── runtime/prebuild/             # 预编译 AArch64 C++ 可执行文件（superpoint-c1200、superpoint-a1000）
 └── test_data/                    # 测试图像与板端输出可视化结果
@@ -40,7 +42,7 @@
 
 ## 快速开始
 
-将完整仓库复制到目标板并保留目录结构和执行权限。Kalos 使用 A1000，Aura 使用 C1200。板端需安装 libbsnnrt 0.13.0。Python 示例还需要与系统镜像匹配的 PyBSNN、NumPy 和 OpenCV。以下命令在板端仓库根目录分别执行，任选所需示例。
+将完整仓库复制到目标板并保留目录结构和执行权限。NX-3000-D008-M 使用 `a1000`，NX-5000-D016-M 使用 `c1200`。板端需安装 libbsnnrt 0.13.0。Python 示例还需要与系统镜像匹配的 PyBSNN、NumPy 和 OpenCV。以下命令在板端仓库根目录分别执行，任选所需示例。
 
 ### Python
 
@@ -61,9 +63,9 @@
 在目标板配套的 SDK 容器内，从仓库根目录选择对应平台的一条命令。
 
 ```bash
-# Aura C1200
+# NX-5000-D016-M
 (cd runtime/cpp && source /opt/bstos/c1200-jammy-arm64-sdk/environment-setup-sdk && bash build.sh c1200)
-# Kalos A1000
+# NX-3000-D008-M
 (cd runtime/cpp && source /opt/bstos/a1000b-jammy-arm64-sdk/environment-setup-sdk && bash build.sh a1000)
 ```
 

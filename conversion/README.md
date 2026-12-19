@@ -2,7 +2,7 @@ English | [简体中文](./README_cn.md)
 
 # SuperPoint Model Conversion
 
-This document describes the conversion workflow for SuperPoint on Black Sesame Aura (C1200) and Kalos (A1000). Model conversion consists of three steps: Export ONNX → Prepare Calibration Data → Quantized Compilation with `bstnnx_run`.
+This document describes the conversion workflow for SuperPoint on SesameX NX-5000-D016-M and NX-3000-D008-M. Model conversion consists of three steps: Export ONNX → Prepare Calibration Data → Quantized Compilation with `bstnnx_run`.
 
 ## Published Models
 | Model | Input | Outputs | Runtime Format |
@@ -13,7 +13,7 @@ This document describes the conversion workflow for SuperPoint on Black Sesame A
 ### Step 1: Export ONNX
 Upstream implementation: `rpautrat/SuperPoint` (`superpoint_v6_from_tf.pth`, MIT license) — https://github.com/rpautrat/SuperPoint.
 The exported static ONNX (`assets/superpoint/superpoint.onnx`, opset 17, `1x3x480x640`) applies two mathematically equivalent NPU-friendly rewrites:
-1. **RGB→Gray folding**: folds `gray = 0.299 R + 0.587 G + 0.114 B` into the first `Conv2d` layer so the model consumes RGB directly and leverages the C1200 hardware Prep engine.
+1. **RGB→Gray folding**: folds `gray = 0.299 R + 0.587 G + 0.114 B` into the first `Conv2d` layer so the model consumes RGB directly and leverages the NX-5000-D016-M hardware Prep engine.
 2. **CPU-side L2 normalization & decoding**: outputs raw detector logits `semi` (`[1, 65, 60, 80]`) and raw dense descriptors `desc` (`[1, 256, 60, 80]`), keeping the NPU graph 100% pure CNN (`Conv + BN + ReLU + MaxPool`, 1 single NPU task, zero DSP ops). Normalizing the 4 bilinear grid corners on CPU during descriptor sampling is mathematically identical to dense L2 normalization (`max |diff| = 7.15e-7` vs. official PyTorch).
 
 ### Step 2: Prepare Calibration Data
@@ -23,8 +23,8 @@ Prepare 640×480 stretch-resized (`cv2.INTER_AREA`) HPatches calibration images 
 Run inside the BSTNNX 8.3.1 x86 Docker container:
 ```shell
 cd conversion
-bstnnx_run --config configs/c1200/superpoint_c1200.yaml   # Aura (C1200)
-bstnnx_run --config configs/a1000/superpoint_a1000.yaml   # Kalos (A1000)
+bstnnx_run --config configs/c1200/superpoint_c1200.yaml   # NX-5000-D016-M
+bstnnx_run --config configs/a1000/superpoint_a1000.yaml   # NX-3000-D008-M
 ```
 
 ## Output Protocol

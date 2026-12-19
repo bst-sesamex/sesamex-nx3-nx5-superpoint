@@ -31,7 +31,7 @@
 或直接调用可执行文件：
 
 ```bash
-# Aura C1200 — 双图关键点提取与互最近邻（Mutual-NN）描述子匹配可视化
+# NX-5000-D016-M — 双图关键点提取与互最近邻（Mutual-NN）描述子匹配可视化
 ../prebuild/superpoint-c1200 \
   -i ../../test_data/image0.png \
   -i2 ../../test_data/image1.png \
@@ -39,7 +39,7 @@
   -o ./output/superpoint_matches_c1200.jpg \
   -w 10 -n 100
 
-# Kalos A1000 — 双图关键点提取与互最近邻（Mutual-NN）描述子匹配可视化
+# NX-3000-D008-M — 双图关键点提取与互最近邻（Mutual-NN）描述子匹配可视化
 ../prebuild/superpoint-a1000 \
   -i ../../test_data/image0.png \
   -i2 ../../test_data/image1.png \
